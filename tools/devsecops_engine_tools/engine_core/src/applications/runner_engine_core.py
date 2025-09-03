@@ -1,3 +1,4 @@
+import traceback
 from devsecops_engine_tools.engine_core.src.infrastructure.entry_points.entry_point_core import (
     init_engine_core,
 )
@@ -313,6 +314,7 @@ def application_core():
                 "error", "Error engine_core: {0} ".format(str(e))
             )
         )
+        print("Stack trace:\n{0}".format(traceback.format_exc()))
         print(devops_platform_gateway.result_pipeline("failed"))
 
 
