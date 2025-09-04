@@ -301,6 +301,8 @@ class BreakBuild:
         if report_list:
             tag_blacklist = set(remote_config["TAG_BLACKLIST_EXCLUSION_DAYS"].keys())
             country_holidays = holidays.country_holidays(remote_config.get("COUNTRY_HOLIDAYS"))
+            print("country_holidays")
+            print(country_holidays)
 
         def calculate_working_days(start_date, days):
             current_date = start_date
@@ -321,6 +323,8 @@ class BreakBuild:
             for tag in report.tags:
                 if tag in tag_blacklist:
                     exclusion_value = remote_config["TAG_BLACKLIST_EXCLUSION_DAYS"][tag]
+                    print("exclusion_value")
+                    print(exclusion_value)
                     if isinstance(exclusion_value, str) and "WD" in exclusion_value:
                         working_days_threshold = int(exclusion_value.replace("WD", ""))
                         report_created_date = datetime.strptime(
@@ -329,6 +333,14 @@ class BreakBuild:
                         threshold_date = calculate_working_days(
                             report_created_date, working_days_threshold
                         )
+                        print("report_created_date")
+                        print(report_created_date)
+                        
+                        print("datetime.now()")
+                        print(datetime.now())
+                        
+                        print("threshold_date")
+                        print(threshold_date)
                         if datetime.now() >= threshold_date:
                             filtered_reports_above_threshold.append((report, tag))
                         else:
